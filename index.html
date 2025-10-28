@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>파리 잡기 게임 🪰</title>
+<style>
+  /* 🌤 전체 배경 스타일 */
+  body {
+    margin: 0;
+    overflow: hidden;
+    background: linear-gradient(to top, #a8e6cf 30%, #dcedc1 60%, #ffd3b6 100%);
+    font-family: 'Press Start 2P', cursive, monospace;
+    color: #333;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 20px;
+    margin-top: 15px;
+    color: #333;
+    text-shadow: 1px 1px #fff;
+  }
+
+  #gameArea {
+    position: relative;
+    width: 100vw;
+    height: 80vh;
+    overflow: hidden;
+    cursor: crosshair;
+  }
+
+  /* 🪰 파리 곤충 모양 */
+  .fly {
+    position: absolute;
+    width: 40px;
+    height: 30px;
+    transform-origin: center;
+    animation: fall linear forwards;
+  }
+
+  /* 파리의 각 부분 */
+  .body {
+    position: absolute;
+    width: 20px;
+    height: 14px;
+    background: radial-gradient(ellipse at center, #222 40%, #000 100%);
+    border-radius: 10px;
+    top: 8px;
+    left: 10px;
+  }
+
+  .wing {
+    position: absolute;
+    width: 16px;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 50% 50% 0 0;
+    top: 0;
+    transform-origin: bottom center;
+    animation: flap 0.2s infinite alternate;
+  }
+
+  .wing.left {
+    left: 2px;
+    transform: rotate(20deg);
+  }
+
+  .wing.right {
+    right: 2px;
+    transform: rotate(-20deg);
+  }
+
+  .head {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #111;
+    border-radius: 50%;
+    top: 10px;
+    left: 0;
+  }
+
+  .eye {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: red;
+    border-radius: 50%;
+    top: 2px;
+  }
+
+  .eye.left { left: 1px; }
+  .eye.right { right: 1px; }
+
+  /* 날개 퍼덕임 애니메이션 */
+  @keyframes flap {
+    from { transform: rotate(20deg); }
+    to { transform: rotate(-20deg); }
+  }
+
+  /* 낙하 애니메이션 - 천천히 */
+  @keyframes fall {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(100vh); opacity: 0; }
+  }
+
+  #scoreBoard {
+    font-size: 14px;
+    margin-top: 5px;
+  }
+
+  #timer {
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+
+  #message {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 22px;
+    color: #ff0000;
+    text-shadow: 2px 2px #fff;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  #gameOver {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translat
